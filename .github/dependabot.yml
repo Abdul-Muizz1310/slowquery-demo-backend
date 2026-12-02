@@ -2,6 +2,9 @@
 #
 # Two ecosystems:
 #   - github-actions: the pinned action versions in .github/workflows/
+#                     (astral-sh/setup-uv stopped publishing major tags at
+#                     v8, so it is pinned to a full version: a bare `@v7`
+#                     never sees v8+)
 #   - uv:             the uv.lock / pyproject.toml dependency set
 #
 # slowquery-detective is used through its public 0.2 API only (the shims that
