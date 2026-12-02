@@ -25,7 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from tests.integration.conftest import _asyncpg_url
 
 if TYPE_CHECKING:
-    from testcontainers.postgres import PostgresContainer
+    from testcontainers.community.postgres import PostgresContainer
 
 pytestmark = pytest.mark.integration
 

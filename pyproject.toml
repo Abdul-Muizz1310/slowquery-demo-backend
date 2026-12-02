@@ -5,17 +5,17 @@ description = "Live demo backend for slowquery-detective (seeded Neon dataset, s
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.141.1",
-    "uvicorn[standard]>=0.52.1",
-    "pydantic>=2.9",
-    "pydantic-settings>=2.6",
+    "fastapi>=0.165.0",
+    "uvicorn[standard]>=0.55.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
     "structlog>=26.1.0",
-    "sqlalchemy[asyncio]>=2.0.51",
-    "asyncpg>=0.30",
-    "alembic>=1.18.5",
-    "httpx>=0.27",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "asyncpg>=0.32.0",
+    "alembic>=1.20.1",
+    "httpx>=0.29.0",
     "prometheus-fastapi-instrumentator>=8.1.0",
-    "pyjwt[crypto]>=2.9",
+    "pyjwt[crypto]>=2.15.1",
     # 0.2 upstreamed the four shims this demo carried (DEVIATIONS §8): no
     # monkeypatching left, so the public 0.2 API is all we depend on.
     "slowquery-detective[fastapi,postgres]>=0.2,<0.3",
@@ -23,14 +23,14 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.0",
-    "pytest-cov>=6.0",
-    "respx>=0.21",
-    "polyfactory>=2.18",
-    "testcontainers[postgres]>=4.8",
-    "ruff>=0.8",
-    "mypy>=2.3.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "respx>=0.23.1",
+    "polyfactory>=3.5.0",
+    "testcontainers[postgres]>=4.15.0",
+    "ruff>=0.17.6",
+    "mypy>=2.4.1",
 ]
 
 [build-system]
@@ -43,6 +43,14 @@ packages = ["src/slowquery_demo"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+
+[tool.ruff.format]
+# Ruff >= 0.16 formats Python fenced in Markdown. The specs under docs/specs/
+# use code blocks as prose: column-aligned trailing comments and signature
+# sketches that are illustrative rather than runnable. Reformatting them
+# collapses the alignment the spec is communicating with. Format-only
+# exclusion; linting is unaffected. (Same rule as slowquery-detective.)
+exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
@@ -64,6 +72,9 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+# pytest-asyncio 1.5 warns when this is unset; "fixture-scope" (new in 1.5) is
+# the 1.x default spelled out: an async fixture runs in its own scope's loop.
+asyncio_default_fixture_loop_scope = "fixture-scope"
 # --cov-branch: a global line-coverage gate hides untaken branches, which is
 # exactly where the negative-space guards live. Per-module floors are enforced
 # separately (`make floors` / the `test` job in .github/workflows/ci.yml) because
@@ -73,8 +84,12 @@ markers = [
     "slow: slow end-to-end tests (CI-only, opt-in)",
     "integration: requires Testcontainers / real Postgres",
 ]
+filterwarnings = [
+    # Starlette's own notice about its TestClient's HTTP backend; not ours.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 
 [dependency-groups]
 dev = [
-    "numpy>=2.4.4",
+    "numpy>=2.5.5",
 ]

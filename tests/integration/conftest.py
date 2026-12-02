@@ -27,7 +27,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 if TYPE_CHECKING:
-    from testcontainers.postgres import PostgresContainer
+    from testcontainers.community.postgres import PostgresContainer
 
 # Project root (two parents up from tests/integration/conftest.py).
 _PROJECT_ROOT = str(Path(__file__).resolve().parents[2])
@@ -191,7 +191,7 @@ def pg_container() -> Iterator[PostgresContainer]:
     that's the normal state on machines without Docker Desktop running.
     """
     try:
-        from testcontainers.postgres import PostgresContainer
+        from testcontainers.community.postgres import PostgresContainer
     except ImportError:  # pragma: no cover - dev-only import
         pytest.skip("testcontainers[postgres] not installed")
 
@@ -211,7 +211,7 @@ def pg_container() -> Iterator[PostgresContainer]:
 def pg_container_fast() -> Iterator[PostgresContainer]:
     """Second Postgres container for the fast branch (session-scoped)."""
     try:
-        from testcontainers.postgres import PostgresContainer
+        from testcontainers.community.postgres import PostgresContainer
     except ImportError:  # pragma: no cover
         pytest.skip("testcontainers[postgres] not installed")
 
